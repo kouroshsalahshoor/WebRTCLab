@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="WebRTCLab/WebRTCLab.Client/WebRTCLab.Client.csproj" />
+  <Project Path="WebRTCLab/WebRTCLab/WebRTCLab.csproj" />
+</Solution>
