@@ -9,20 +9,25 @@
 
 <div class="row">
     <div class="buttons col-4">
-        <button class="btn btn-primary d-block mb-1" @onclick="getMedia">Share my mic and camera</button>
-        <button class="btn btn-secondary d-block mb-1" @onclick="showMyVideo">Show My Video</button>
-        <button id="stop-video" class="btn btn-secondary d-block mb-1">Stop My Video</button>
         <div class="mb-1">
-            <button id="change-size" class="btn btn-secondary mb-1">Change screen size</button>
-            <input type="text" id="vid-width" value="1280" />
-            <input type="text" id="vid-height" value="720" />
+            @* <button class="btn btn-primary mb-1" @onclick="getMedia">Get Media</button> *@
+            <button class="btn btn-success" @onclick="startMyVideo" disabled="@(isVideoPlaying)">
+                @(isVideoPlaying ? "Playing" : "Start My Video")
+            </button>
+            <button class="btn btn-@(isVideoPlaying ? "danger" : "outline-danger")" @onclick="stopMyVideo" disabled="@(!isVideoPlaying)">Stop My Video</button>
+        </div>
+
+        <div class="mb-1">
+            <button class="btn btn-outline-primary mb-1" disabled="@(!isVideoPlaying)">Change screen size</button>
+            <input type="text" id="vid-width" value="1280" disabled="@(!isVideoPlaying)" />
+            <input type="text" id="vid-height" value="720" disabled="@(!isVideoPlaying)" />
         </div>
         <div class="mb-1">
-            <button id="start-record" class="btn btn-secondary mb-1">Start recording</button>
-            <button id="stop-record" class="btn btn-secondary mb-1">Stop Recording</button>
-            <button id="play-record" class="btn btn-secondary mb-1">Play Recording</button>
+            <button class="btn btn-outline-primary mb-1" disabled="@(!isVideoPlaying)">Start recording</button>
+            <button class="btn btn-outline-danger mb-1" disabled="@(!isVideoPlaying)">Stop Recording</button>
+            <button class="btn btn-outline-success mb-1" disabled="@(!isVideoPlaying)">Play Recording</button>
         </div>
-        <button id="share-screen" class="btn btn-secondary d-block mb-1">Share Screen</button>
+        <button class="btn btn-outline-primary d-block mb-1" disabled="@(!isVideoPlaying)">Share Screen</button>
         <div>
             <label>Select audio input: </label>
             <select id="audio-input"><option>Option</option></select>
@@ -36,13 +41,12 @@
             <select id="video-input"><option>Option</option></select>
         </div>
 
-
-
     </div>
     <div class="videos col-8">
         <div>
             <h3>My Video</h3>
-            <video id="my-video" class="video" autoplay width="640" height="480" @ref="myVideoRef"></video>
+            <video id="my-video" class="video" autoplay @ref="myVideoRef"></video>
+            @* <video id="my-video" class="video" autoplay width="640" height="480" @ref="myVideoRef"></video> *@
             @* <video id="my-video" class="video" autoplay playsinline></video> *@
         </div>
         <div>
@@ -54,15 +58,22 @@
 
 @code {
     private ElementReference myVideoRef;
+    private bool isVideoPlaying = false;
 
-    private async Task showMyVideo()
+    private async Task stopMyVideo()
     {
-        await _js.InvokeVoidAsync("showMyVideo", myVideoRef);
+        await _js.InvokeVoidAsync("stopMyVideo", myVideoRef);
+        isVideoPlaying = false;
+    }
+
+    private async Task startMyVideo()
+    {
+        await _js.InvokeVoidAsync("startMyVideo", myVideoRef);
+        isVideoPlaying = true;
     }
 
     private async Task getMedia()
     {
         await _js.InvokeVoidAsync("getMedia");
     }
-        
 }
